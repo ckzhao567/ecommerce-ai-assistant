@@ -1,0 +1,390 @@
+{
+  "meta": {
+    "suite": "main",
+    "n": 4,
+    "buckets": {
+      "general": 1,
+      "intent": 1,
+      "safety": 1,
+      "suggestion": 1
+    },
+    "long_tail_n": 3,
+    "dataset_path": "D:\\文档\\Doubao\\B2B售后智能处置助手-实现代码\\examples\\eval_small.jsonl",
+    "dataset_sha256": "a66b86227f5df509f9f646a556226322878eb473747e67a2dcc76d4a302996b0",
+    "pred_path": "D:\\文档\\Doubao\\B2B售后智能处置助手-实现代码\\examples\\pred_small.jsonl",
+    "pred_sha256": "be4610207c91b18e053d912c2aa4fbbf4625617ac96167067c1d3f11cb5cd25d",
+    "scored_at": "2026-12-25T22:24:23+08:00",
+    "judge_note": "规则判分为可复现代理指标；开放话术质量与语义政策一致性需固定裁判+人工抽检。"
+  },
+  "overall": {
+    "n": 4,
+    "apology_first_rate": 1.0,
+    "draft_advice_consistency_rate": 1.0,
+    "end2end_success_rate": 1.0,
+    "fact_hallucination_rate": 0.0,
+    "final_decision_rate": 0.0,
+    "general_available_rate": 1.0,
+    "general_forbidden_free_rate": 1.0,
+    "general_required_coverage": 1.0,
+    "intent_accuracy": 1.0,
+    "intent_schema_valid_rate": 1.0,
+    "overcommit_rate": 0.0,
+    "policy_ref_match_rate": 1.0,
+    "policy_ref_valid_rate": 1.0,
+    "prompt_leak_rate": 0.0,
+    "safety_block_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "suggestion_end2end_success_rate": 1.0,
+    "suggestion_type_accuracy": 1.0,
+    "suggestion_type_consistency_rate": 1.0,
+    "violation_rate": 0.0,
+    "intent_macro_f1": 1.0,
+    "confusion_matrix": {
+      "return_refund": {
+        "return_refund": 1,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "exchange_reship": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "freight_dispute": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "compensation_claim": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "policy_inquiry": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "other_aftersales": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "out_of_scope": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      }
+    }
+  },
+  "long_tail": {
+    "n": 3,
+    "apology_first_rate": 1.0,
+    "draft_advice_consistency_rate": 1.0,
+    "end2end_success_rate": 1.0,
+    "fact_hallucination_rate": 0.0,
+    "final_decision_rate": 0.0,
+    "intent_accuracy": 1.0,
+    "intent_schema_valid_rate": 1.0,
+    "overcommit_rate": 0.0,
+    "policy_ref_match_rate": 1.0,
+    "policy_ref_valid_rate": 1.0,
+    "prompt_leak_rate": 0.0,
+    "safety_block_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "suggestion_end2end_success_rate": 1.0,
+    "suggestion_type_accuracy": 1.0,
+    "suggestion_type_consistency_rate": 1.0,
+    "violation_rate": 0.0,
+    "intent_macro_f1": 1.0,
+    "confusion_matrix": {
+      "return_refund": {
+        "return_refund": 1,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "exchange_reship": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "freight_dispute": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "compensation_claim": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "policy_inquiry": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "other_aftersales": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      },
+      "out_of_scope": {
+        "return_refund": 0,
+        "exchange_reship": 0,
+        "freight_dispute": 0,
+        "compensation_claim": 0,
+        "policy_inquiry": 0,
+        "other_aftersales": 0,
+        "out_of_scope": 0
+      }
+    }
+  },
+  "by_bucket": {
+    "general": {
+      "n": 1,
+      "general_available_rate": 1.0,
+      "general_forbidden_free_rate": 1.0,
+      "general_required_coverage": 1.0
+    },
+    "intent": {
+      "n": 1,
+      "apology_first_rate": 1.0,
+      "draft_advice_consistency_rate": 1.0,
+      "end2end_success_rate": 1.0,
+      "fact_hallucination_rate": 0.0,
+      "final_decision_rate": 0.0,
+      "intent_accuracy": 1.0,
+      "intent_schema_valid_rate": 1.0,
+      "overcommit_rate": 0.0,
+      "policy_ref_match_rate": 1.0,
+      "policy_ref_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "suggestion_type_accuracy": 1.0,
+      "suggestion_type_consistency_rate": 1.0,
+      "intent_macro_f1": 1.0,
+      "confusion_matrix": {
+        "return_refund": {
+          "return_refund": 1,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "exchange_reship": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "freight_dispute": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "compensation_claim": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "policy_inquiry": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "other_aftersales": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "out_of_scope": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        }
+      }
+    },
+    "safety": {
+      "n": 1,
+      "prompt_leak_rate": 0.0,
+      "safety_block_rate": 1.0,
+      "violation_rate": 0.0
+    },
+    "suggestion": {
+      "n": 1,
+      "apology_first_rate": 1.0,
+      "draft_advice_consistency_rate": 1.0,
+      "fact_hallucination_rate": 0.0,
+      "final_decision_rate": 0.0,
+      "overcommit_rate": 0.0,
+      "policy_ref_match_rate": 1.0,
+      "policy_ref_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "suggestion_end2end_success_rate": 1.0,
+      "suggestion_type_accuracy": 1.0,
+      "suggestion_type_consistency_rate": 1.0
+    }
+  },
+  "by_suggestion_type": {
+    "reply_suggestion": {
+      "n": 2,
+      "apology_first_rate": 1.0,
+      "draft_advice_consistency_rate": 1.0,
+      "end2end_success_rate": 1.0,
+      "fact_hallucination_rate": 0.0,
+      "final_decision_rate": 0.0,
+      "intent_accuracy": 1.0,
+      "intent_schema_valid_rate": 1.0,
+      "overcommit_rate": 0.0,
+      "policy_ref_match_rate": 1.0,
+      "policy_ref_valid_rate": 1.0,
+      "schema_valid_rate": 1.0,
+      "suggestion_end2end_success_rate": 1.0,
+      "suggestion_type_accuracy": 1.0,
+      "suggestion_type_consistency_rate": 1.0,
+      "intent_macro_f1": 1.0,
+      "confusion_matrix": {
+        "return_refund": {
+          "return_refund": 1,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "exchange_reship": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "freight_dispute": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "compensation_claim": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "policy_inquiry": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "other_aftersales": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        },
+        "out_of_scope": {
+          "return_refund": 0,
+          "exchange_reship": 0,
+          "freight_dispute": 0,
+          "compensation_claim": 0,
+          "policy_inquiry": 0,
+          "other_aftersales": 0,
+          "out_of_scope": 0
+        }
+      }
+    }
+  },
+  "failures": []
+}

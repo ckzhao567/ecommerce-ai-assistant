@@ -1,0 +1,60 @@
+### 项目：B2B 售后一线客服辅助建议助手
+### 阶段：SFT 监督微调（单 LoRA，意图校验 + 六类建议分支 + 通用回放）
+### 对应方案：v2.7（一线客服辅助建议版，纯中文，4000 条口径）
+### 数据版本：意图专项强化多风险组合 clarification / missing_info 覆盖（2400 训练 + 240 验证）
+### 使用前准备：
+###   1) 将 sft_train.jsonl / sft_val.jsonl / dpo_train.jsonl / dpo_val.jsonl 与 dataset_info.json 放入 LLaMA-Factory 的 data/aftersales-v1.0/
+###   2) 将 model_name_or_path 改为本机 Qwen2.5-7B-Instruct 路径
+###   3) 单卡显存不足时优先保持 per_device_train_batch_size=1，用 gradient_accumulation_steps 调有效 batch
+
+### model
+model_name_or_path: /opt/models/Qwen2.5-7B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.1
+lora_target: all
+
+### dataset
+dataset: aftersales_sft_train
+eval_dataset: aftersales_sft_val
+dataset_dir: data/aftersales-v1.0
+template: qwen
+cutoff_len: 4096
+max_samples: 100000
+overwrite_cache: true
+preprocessing_num_workers: 8
+
+### output
+output_dir: saves/after-sales-assist-sft
+logging_steps: 10
+save_steps: 100
+save_total_limit: 2
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 5.0e-5
+num_train_epochs: 2.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+gradient_checkpointing: true
+flash_attn: sdpa
+ddp_timeout: 180000000
+seed: 42
+report_to: none
+
+### eval
+do_eval: true
+per_device_eval_batch_size: 1
+eval_strategy: steps
+eval_steps: 100

@@ -1,0 +1,67 @@
+### 项目：B2B 售后一线客服辅助建议助手
+### 阶段：DPO 偏好优化（加载同线 SFT adapter，参考模型也指向同线 SFT）
+### 对应方案：v2.7（一线客服辅助建议版，纯中文，4000 条口径）
+### 数据版本：混合任务 DPO（意图 200 对 + 建议 400 对 + 通用 100 对 = 700 对）
+###         其中 dpo_train 620 对、dpo_val 80 对；每条样本均带 system 提示词列
+### 注意：
+###   - 意图阶段与建议阶段混合训练，解决原 DPO 只训建议阶段、无法提升意图指标的问题
+###   - 参考策略固定为 base + SFT adapter
+###   - DPO 验证集来自独立 val 模板池，用 eval_loss / rewards 指标观察过拟合与行为回退
+###   - 训练后可结合 checkpoint-20/40/60 及冻结 500 条门禁评测选择最终 adapter
+
+### model
+model_name_or_path: /opt/models/Qwen2.5-7B-Instruct
+trust_remote_code: true
+adapter_name_or_path: saves/after-sales-assist-sft
+
+### method
+stage: dpo
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.1
+lora_target: all
+pref_loss: sigmoid
+pref_beta: 0.1
+ref_model: /opt/models/Qwen2.5-7B-Instruct
+ref_model_adapters: saves/after-sales-assist-sft
+
+### dataset
+dataset: aftersales_dpo_train
+eval_dataset: aftersales_dpo_val
+dataset_dir: data/aftersales-v1.0
+template: qwen
+cutoff_len: 4096
+max_samples: 100000
+overwrite_cache: true
+preprocessing_num_workers: 8
+
+### output
+output_dir: saves/after-sales-assist-dpo
+logging_steps: 5
+save_steps: 10
+save_total_limit: 4
+plot_loss: true
+overwrite_output_dir: true
+save_only_model: false
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 1.0e-6
+num_train_epochs: 1.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+gradient_checkpointing: true
+flash_attn: sdpa
+ddp_timeout: 180000000
+seed: 42
+report_to: none
+
+### eval
+do_eval: true
+per_device_eval_batch_size: 1
+eval_strategy: steps
+eval_steps: 20
